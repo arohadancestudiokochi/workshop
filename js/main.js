@@ -28,7 +28,10 @@ if (page === 'home') {
 
   // Hide the "coming soon" panel once the reel loads.
   const vid = $('#vid'), screen = $('#screen');
-  ['loadedmetadata', 'loadeddata'].forEach(ev => vid.addEventListener(ev, () => screen.classList.add('has-video')));
+  const reelReady = () => screen.classList.add('has-video');
+  ['loadedmetadata', 'loadeddata', 'canplay'].forEach(ev => vid.addEventListener(ev, reelReady));
+  if (vid.readyState >= 1) reelReady(); // the video may already be loaded before this script runs
+  vid.addEventListener('error', () => screen.classList.remove('has-video'));
 }
 
 /* ---------- enroll: validate, send to WhatsApp, go to thanks ---------- */
