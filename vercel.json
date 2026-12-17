@@ -1,0 +1,14 @@
+<CodeBlock language="json" editable>
+{
+  "rewrites": [
+    {
+      "source": "/workshop",
+      "destination": "https://arohadancestudiokochi.vercel.app/"
+    },
+    {
+      "source": "/workshop/:path*",
+      "destination": "https://arohadancestudiokochi.vercel.app/:path*"
+    }
+  ]
+}
+</CodeBlock>
